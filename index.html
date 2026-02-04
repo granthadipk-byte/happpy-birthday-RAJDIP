@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Raj!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap');
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #feca57;
+            --bg: #2d3436;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- INTRO / BLAST OVERLAY STYLES --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .bomb-container {
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+
+        .bomb-container:hover {
+            transform: scale(1.1);
+        }
+
+        .bomb-icon {
+            font-size: 5rem;
+            display: block;
+        }
+
+        .click-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shaking {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+        }
+
+        /* --- MAIN SITE STYLES --- */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2d3436 0%, #000000 100%);
+            padding: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: #dfe6e9;
+        }
+
+        .gallery-section {
+            padding: 50px 20px;
+            background-color: #000000;
+            color: #00ffff;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .message-section {
+            padding: 60px 20px;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .message-box {
+            background: rgba(255,255,255,0.2);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #000;
+            font-size: 0.9rem;
+            color: #00ffff;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="blast-sound" src="blast.mp3" preload="auto"></audio>
+    <audio id="happy-music" src="happy.mp3" preload="auto" loop></audio> 
+
+    <div id="intro-overlay">
+        <div class="bomb-container" onclick="triggerBlast()">
+            <span class="bomb-icon">💣</span>
+            <div class="click-text">Click to Blast!</div>
+        </div>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+    <header>
+        <h1>Happy Birthday Rajdip!</h1>
+        <p class="subtitle">Wishing you a day filled with laughter, joy, and unforgettable moments. Here's to another amazing year!</p>
+    </header>
+
+    <section class="gallery-section">
+        <h2>Memories</h2>
+        <br>
+        <div class="gallery-container">
+            <div class="card">
+                <img src="raj1.png" alt="Raj Photo 1" onerror="this.src='https://via.placeholder.com/300?text=Raj+1'">
+                <div class="caption">The Legend</div>
+            </div>
+            <div class="card">
+                <img src="raj2.png" alt="Raj Photo 2" onerror="this.src='https://via.placeholder.com/300?text=Raj+2'">
+                <div class="caption">Good Times</div>
+            </div>
+            <div class="card">
+                <img src="raj3.png" alt="Raj Photo 3" onerror="this.src='https://via.placeholder.com/300?text=Raj+3'">
+                <div class="caption">Big Smiles</div>
+            </div>
+            <div class="card">
+                <img src="raj4.png" alt="Raj Photo 4" onerror="this.src='https://via.placeholder.com/300?text=Raj+4'">
+                <div class="caption">Celebration</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="message-section">
+        <div class="message-box">
+            <h2>🎉 Making History 🎉</h2>
+            <p>May this year bring you as much happiness as you bring to everyone around you. Keep shining!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ for Rajdip</p>
+    </footer>
+
+    <script>
+        function triggerBlast() {
+            const overlay = document.getElementById('intro-overlay');
+            const bomb = document.querySelector('.bomb-icon');
+            const text = document.querySelector('.click-text');
+            const blastAudio = document.getElementById('blast-sound');
+            const happyAudio = document.getElementById('happy-music');
+
+            // 1. Shake the bomb
+            bomb.classList.add('shaking');
+            text.innerHTML = "3... 2... 1...";
+            
+            // 2. Explode after 1.5 seconds
+            setTimeout(() => {
+                // Play Blast Sound
+                blastAudio.volume = 1.0;
+                blastAudio.play().catch(e => console.log("Blast audio error:", e));
+
+                // Flash white
+                overlay.style.backgroundColor = 'white';
+                bomb.style.display = 'none';
+                text.style.display = 'none';
+
+                // 3. Reveal Site & Start Happy Music
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                    overlay.style.pointerEvents = 'none';
+                    
+                    // Start Confetti
+                    initConfetti(); 
+
+                    // Play Happy Music
+                    // NOTE: Some browsers block audio if not triggered directly by click.
+                    // Since this is inside a click event (triggerBlast), it should work.
+                    happyAudio.volume = 0.6; // Adjust volume here
+                    happyAudio.play().catch(e => console.log("Happy audio error:", e));
+
+                }, 100);
+
+            }, 1500);
+        }
+
+        // CONFETTI LOGIC
+        let canvas, ctx, pieces, colors;
+
+        function initConfetti() {
+            canvas = document.getElementById('confetti');
+            ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            pieces = [];
+            colors = ['#ff6b6b', '#feca57', '#1dd1a1', '#54a0ff', '#5f27cd'];
+
+            for (let i = 0; i < 150; i++) {
+                pieces.push(new ConfettiPiece());
+            }
+            animate();
+        }
+
+        function ConfettiPiece() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height - canvas.height;
+            this.size = Math.random() * 10 + 5;
+            this.speed = Math.random() * 5 + 2; 
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.rotation = Math.random() * 360;
+        }
+
+        ConfettiPiece.prototype.update = function() {
+            this.y += this.speed;
+            this.rotation += 2;
+            if (this.y > canvas.height) {
+                this.y = -20;
+                this.x = Math.random() * canvas.width;
+            }
+        };
+
+        ConfettiPiece.prototype.draw = function() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rotation * Math.PI / 180);
+            ctx.fillStyle = this.color;
+            ctx.fillRect(0, 0, this.size, this.size);
+            ctx.restore();
+        };
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            if(canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
+</body>
+</html>
